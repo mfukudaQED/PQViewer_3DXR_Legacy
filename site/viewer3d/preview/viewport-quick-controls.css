@@ -1,0 +1,124 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+#plotQuickButtons,#pqvViewportQuickGroup,.pqvViewportPanel,.pqvReplicationStepper {
+  --pqv-q-line:#c9d7e9; --pqv-q-bg:#f8fbff; --pqv-q-tint:#eaf2fc;
+  --pqv-q-text:#233a54; --pqv-q-blue:#2268b9;
+}
+#pqvViewportQuickGroup {
+  display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:3px;margin-left:2px;
+  width:max-content;box-sizing:border-box;
+  border:1px solid var(--pqv-q-line);border-radius:13px;
+  background:#f5f9fef2;color:var(--pqv-q-text);box-shadow:0 4px 15px #2843641f;
+}
+#plotQuickButtons {align-items:center;z-index:21}
+#plotQuickButtons button {
+  flex:0 0 auto;width:36px;height:36px;padding:0;border:0;border-radius:8px;
+  background:transparent;color:var(--pqv-q-text);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#plotQuickButtons button:not(:disabled):hover {background:var(--pqv-q-hover,#eef3f9)}
+#plotQuickButtons button:is([aria-pressed="true"],[aria-expanded="true"]),
+#plotQuickButtons button:is([aria-pressed="true"],[aria-expanded="true"]):hover {
+  background:var(--pqv-q-tint,#eaf2fc);color:var(--pqv-q-blue,#2268b9);
+}
+#plotQuickButtons button:focus-visible,.pqvViewportPanel :is(button,input):focus-visible {
+  outline:2px solid #2268b9;outline-offset:1px;
+}
+#plotQuickButtons button:disabled {cursor:not-allowed}
+#plotQuickButtons.pqvViewportCompact #pqvViewportQuickGroup {
+  position:absolute;left:0;bottom:calc(100% + 7px);margin:0;
+}
+.pqvViewportButton {display:inline-grid;place-items:center;font:inherit}
+.pqvViewportButton[aria-busy="true"] {opacity:.65;cursor:progress}
+#plotQuickButtons button svg {width:22px;height:22px;display:block}
+.pqvViewportPanel {
+  position:absolute;z-index:22;box-sizing:border-box;overflow:auto;
+  background:var(--pqv-q-bg);color:var(--pqv-q-text);border:1px solid var(--pqv-q-line);
+  border-radius:12px;padding:5px;box-shadow:0 8px 24px #20375426;
+  font:13px/1.25 var(--uiFont,system-ui),sans-serif;touch-action:pan-y;
+  --pqv-control:32px;
+}
+.pqvViewportPanel[hidden],.pqvQuickRange[hidden] {display:none}
+.pqvCellPanel {width:min(170px,calc(100% - 16px));display:grid;gap:2px}
+.pqvAtomsPanel {
+  width:min(232px,calc(100% - 16px));display:grid;gap:2px 6px;
+  grid-template-columns:auto minmax(0,1fr);
+}
+.pqvOpacityPanel {width:min(172px,calc(100% - 16px))}
+.pqvViewportLegend {width:min(220px,calc(100% - 16px));padding:6px 10px}
+.pqvViewportLegendList {list-style:none;margin:2px 0 0;padding:0}
+.pqvViewportLegendList li {
+  display:grid;grid-template-columns:25px 1fr;align-items:center;gap:9px;min-height:27px;
+}
+.pqvViewportLegendIcon {display:grid;place-items:center;width:24px;height:24px}
+.pqvViewportLegendIcon svg {display:block;width:19px;height:19px}
+.pqvViewportLegendLegacy :is(path,line,polyline,polygon,rect,circle) {
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+.pqvViewportLegendLegacy text {fill:currentColor;stroke:none;font-size:11px;font-weight:800;text-anchor:middle}
+.pqvQuickStep {display:grid;grid-template-columns:1fr var(--pqv-control) 32px var(--pqv-control);gap:3px;align-items:center}
+.pqvQuickStep label {text-align:center}
+.pqvQuickStep button,.pqvQuickStep input,.pqvReplicationStepper button {
+  width:100%;height:var(--pqv-control);border:0;background:var(--pqv-q-tint);
+  color:var(--pqv-q-text);border-radius:7px;text-align:center;box-sizing:border-box;
+}
+.pqvQuickStep button,.pqvReplicationStepper button {font-size:19px}
+.pqvQuickStep input {background:white;color:#233a54}
+.pqvQuickCellActions {display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:2px}
+.pqvQuickPreview,.pqvQuickCreate {
+  border:0;border-radius:7px;height:var(--pqv-control);padding:0;
+  background:var(--pqv-q-blue);color:white;font-weight:700;
+}
+.pqvQuickPreview {background:var(--pqv-q-tint);color:var(--pqv-q-blue)}
+.pqvQuickCreate:disabled {opacity:.5}
+.pqvQuickToggle {grid-column:1;display:grid;align-items:center;position:relative;min-height:var(--pqv-control)}
+.pqvQuickToggle input {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;
+}
+.pqvQuickToggle span {
+  padding:4px 6px;border-radius:6px;background:var(--pqv-q-idle,#e5ebf3);text-align:center;
+}
+.pqvQuickToggle input:checked + span {background:var(--pqv-q-tint);color:var(--pqv-q-blue);font-weight:700}
+.pqvQuickToggle input:focus-visible + span {outline:2px solid var(--pqv-q-blue)}
+.pqvQuickRange {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;min-height:var(--pqv-control)}
+.pqvAtomsPanel .pqvQuickRange {grid-column:2}
+.pqvAtomsPanel #pqvQuickRange-atomScale,.pqvAtomsPanel #pqvQuickRange-bondWorldRadius {min-width:0}
+.pqvAtomsPanel .pqvQuickToggle:nth-child(1),.pqvAtomsPanel .pqvQuickRange:nth-child(2) {grid-row:1}
+.pqvAtomsPanel .pqvQuickToggle:nth-child(3),.pqvAtomsPanel .pqvQuickRange:nth-child(4) {grid-row:2}
+.pqvQuickNumber {
+  display:inline-flex;gap:4px;align-items:center;background:white;border:1px solid var(--pqv-q-line);
+  color:#2165a6;border-radius:7px;padding:0 5px;white-space:nowrap;
+}
+.pqvQuickNumber input {
+  appearance:textfield;width:31px;height:26px;color:inherit;border:0;padding:0 0 0 2px;
+  background:transparent;text-align:right;font-variant-numeric:tabular-nums;
+}
+.pqvQuickNumber input::-webkit-inner-spin-button {appearance:none}
+.pqvQuickRange input[type=range] {appearance:none;background:transparent;box-sizing:border-box;width:100%;height:var(--pqv-control);margin:0;padding:0;border:0;cursor:pointer;touch-action:pan-y}
+.pqvQuickRange input[type=range]::-webkit-slider-runnable-track {
+  height:4px;border-radius:5px;background:linear-gradient(90deg,var(--pqv-q-blue) var(--pqv-fill,0%),#d5e2f1 var(--pqv-fill,0%));
+}
+.pqvQuickRange input[type=range]::-webkit-slider-thumb {
+  appearance:none;border-radius:50%;background:white;border:1px solid #a9bedb;
+  box-shadow:0 1px 4px #20375445;width:18px;height:18px;margin-top:-7px;
+}
+.pqvQuickRange input[type=range]::-moz-range-track {height:4px;border-radius:5px;background:#d5e2f1}
+.pqvQuickRange input[type=range]::-moz-range-progress {height:4px;background:var(--pqv-q-blue)}
+.pqvQuickRange input[type=range]::-moz-range-thumb {border-radius:50%;background:white;border:1px solid #a9bedb;width:16px;height:16px}
+.pqvQuickRange:has(input:disabled) {opacity:.48}
+.pqvReplicationStepper {display:inline-flex;align-items:center;gap:3px}
+.pqvReplicationStepper button {width:30px;height:30px;padding:0}
+.pqvModeHasGlyph svg {width:17px;height:17px;display:block}
+@media(pointer:coarse) {
+  #plotQuickButtons button,.pqvReplicationStepper button {width:44px;height:44px}
+  .pqvViewportPanel {--pqv-control:44px}
+  .pqvQuickNumber input {height:40px;font-size:16px;width:37px}
+  .pqvQuickStep input {font-size:16px}
+}
+@media(prefers-color-scheme:dark) {
+  body[data-pqv-quick-theme="dark"] :is(#plotQuickButtons,#pqvViewportQuickGroup,.pqvViewportPanel) {
+    --pqv-q-line:#45556b;--pqv-q-bg:#182332;--pqv-q-tint:#2b415c;--pqv-q-text:#edf5ff;--pqv-q-blue:#77b5ff;
+    --pqv-q-hover:#22374e;--pqv-q-idle:#293447;
+  }
+  body[data-pqv-quick-theme="dark"] #pqvViewportQuickGroup {
+    background:var(--pqv-q-bg);
+  }
+}
